@@ -6,306 +6,274 @@
 <title>Ryujee Kim — Frontend Developer · PM</title>
 <style>
   :root{
-    --bg:#FAFAF8;
-    --bg-panel:#FFFFFF;
-    --ink:#101317;
-    --ink-soft:#43484E;
-    --line:#DEDDD8;
-    --blue:#0888F6;
-    --blue-deep:#0A4FA8;
-    --amber:#B8780A;
-    --mono: 'Courier New', monospace;
-    --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+    --bg:#F7F6F3;
+    --surface:#FFFFFF;
+    --ink:#0D1117;
+    --ink-2:#3D4248;
+    --ink-3:#6B7280;
+    --line:#E4E2DC;
+    --line-2:#F0EEE9;
+    --blue:#0880F0;
+    --blue-dim:rgba(8,128,240,.08);
+    --blue-mid:#0A52B0;
+    --gold:#9A6500;
+    --gold-bg:rgba(154,101,0,.09);
+    --radius:14px;
+    --mono:'Courier New',monospace;
+    --sans:-apple-system,BlinkMacSystemFont,'Segoe UI','Pretendard','Apple SD Gothic Neo',sans-serif;
+    --shadow-sm:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+    --shadow-md:0 4px 16px rgba(0,0,0,.08),0 1px 4px rgba(0,0,0,.04);
+    --shadow-blue:0 8px 28px rgba(8,128,240,.14);
   }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:500;line-height:1.65;-webkit-font-smoothing:antialiased;font-feature-settings:'kern' 1;}
+  a{color:inherit;text-decoration:none;}
+  img{display:block;}
 
-  *{ box-sizing:border-box; margin:0; padding:0; }
-  html{ scroll-behavior:smooth; }
-  body{
-    background:var(--bg);
-    color:var(--ink);
-    font-family:var(--sans);
-    font-weight:500;
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-  }
-  a{ color:inherit; text-decoration:none; }
+  /* ── LAYOUT ─────────────────────────────── */
+  .shell{display:grid;grid-template-columns:1fr 360px;min-height:100vh;}
+  .main{padding-bottom:140px;border-right:1px solid var(--line);}
+  .side{position:sticky;top:0;height:100vh;background:var(--surface);display:flex;flex-direction:column;}
 
-  .shell{
-    display:grid;
-    grid-template-columns: 1fr 380px;
-    min-height:100vh;
-  }
-  .main{ padding: 0 0 120px; border-right:1px solid var(--line); }
-  .side{
-    position:sticky; top:0; height:100vh;
-    background:var(--bg-panel);
-    display:flex; flex-direction:column;
-  }
+  .wrap{max-width:680px;padding:0 52px;margin:0 auto;}
+  @media(max-width:700px){.wrap{padding:0 20px;}}
 
-  @media (max-width: 980px){
-    .shell{ grid-template-columns: 1fr; }
-    .side{ position:fixed; inset:auto 0 0 0; height:auto; max-height:0; overflow:hidden;
-      border-top:1px solid var(--line); z-index:50; transition:max-height .35s ease; }
-    .side.open{ max-height:78vh; }
-    .main{ border-right:none; padding-bottom: 90px; }
-  }
-
-  .section{ max-width:760px; padding: 0 56px; margin: 0 auto; }
-  @media (max-width: 700px){ .section{ padding:0 22px; } }
-
+  /* ── TOPBAR ──────────────────────────────── */
   .topbar{
-    display:flex; align-items:center; justify-content:space-between;
-    padding: 28px 56px 0;
-    max-width:760px; margin:0 auto;
-    font-family:var(--mono); font-size:12px; font-weight:700; letter-spacing:.06em;
-    color:var(--ink-soft); text-transform:uppercase;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:28px 52px 0;max-width:680px;margin:0 auto;
+    font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;
+    color:var(--ink-3);text-transform:uppercase;
   }
-  @media (max-width: 700px){ .topbar{ padding:22px 22px 0; } }
-  .topbar .dot{ color:var(--blue); }
+  @media(max-width:700px){.topbar{padding:22px 20px 0;}}
+  .topbar-dot{width:6px;height:6px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 3px rgba(8,128,240,.2);}
 
-  /* hero */
-  .hero{ padding: 64px 0 56px; display:flex; flex-direction:column; }
-  .hero-top{ display:flex; align-items:center; gap:18px; margin-bottom:30px; }
-  .avatar{
-    width:64px; height:64px; border-radius:50%; object-fit:cover;
-    border:1px solid var(--line); flex-shrink:0;
-  }
-  .eyebrow{
-    font-family:var(--mono); font-size:13px; color:var(--blue-deep);
-    letter-spacing:.08em; text-transform:uppercase;
-    display:flex; align-items:center; gap:10px;
-  }
-  .eyebrow::before{
-    content:""; width:7px; height:7px; border-radius:50%; background:var(--blue);
-    box-shadow:0 0 0 4px rgba(8,136,246,.15);
-  }
-  h1{
-    font-size: clamp(36px, 5vw, 58px);
-    font-weight:800; line-height:1.08; letter-spacing:-0.02em;
-    margin-bottom:20px;
-  }
-  h1 .accent{ color:var(--blue); }
-
+  /* ── HERO ────────────────────────────────── */
+  .hero{padding:60px 0 52px;}
+  .hero-top{display:flex;align-items:center;gap:16px;margin-bottom:32px;}
+  .avatar{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--surface);box-shadow:0 0 0 1px var(--line),var(--shadow-sm);flex-shrink:0;}
+  .eyebrow{font-family:var(--mono);font-size:11.5px;font-weight:700;color:var(--blue-mid);letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:8px;}
+  .eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 3px rgba(8,128,240,.18);}
+  h1{font-size:clamp(34px,4.8vw,54px);font-weight:900;line-height:1.07;letter-spacing:-.025em;margin-bottom:22px;}
+  h1 .accent{color:var(--blue);}
   .hero-tagline{
-    font-size:17px; font-weight:600; color:var(--ink);
-    max-width:580px; margin-bottom:14px;
-    padding-left:14px; border-left:3px solid var(--blue);
-    line-height:1.5;
+    font-size:16px;font-weight:600;color:var(--ink);
+    max-width:520px;margin-bottom:16px;line-height:1.55;
+    padding:14px 18px;
+    background:var(--blue-dim);border-left:3px solid var(--blue);border-radius:0 8px 8px 0;
   }
-  .hero p{
-    font-size:15.5px; font-weight:500; color:var(--ink-soft); max-width:560px; margin-bottom:28px;
-  }
-  .hero-meta{ display:flex; flex-wrap:wrap; gap:10px; }
-  .chip{
-    font-family:var(--mono); font-size:12px; font-weight:600; padding:7px 12px;
-    border:1px solid var(--line); border-radius:100px; color:#2A2E33;
-    background:#F0F2F4;
-  }
-  .chip.main{
-    background:var(--blue); color:#fff; border-color:var(--blue);
-  }
+  .hero-desc{font-size:15px;font-weight:500;color:var(--ink-2);max-width:520px;margin-bottom:28px;line-height:1.7;}
+  .hero-chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{font-family:var(--mono);font-size:11px;font-weight:700;padding:6px 12px;border:1px solid var(--line);border-radius:100px;color:var(--ink-2);background:var(--surface);letter-spacing:.03em;}
+  .chip.hi{background:var(--blue);color:#fff;border-color:var(--blue);box-shadow:var(--shadow-blue);}
 
-  /* section heading */
-  .head{
-    display:flex; align-items:baseline; gap:14px;
-    margin: 84px 0 30px;
-    padding-top:34px; border-top:1px solid var(--line);
-  }
-  .head .num{ font-family:var(--mono); font-size:13px; color:var(--blue); }
-  .head h2{ font-size:22px; font-weight:800; letter-spacing:-0.01em; }
-  .head .sub{ margin-left:auto; font-family:var(--mono); font-size:12px; color:var(--ink-soft); }
+  /* ── SECTION HEAD ───────────────────────── */
+  .sec-head{display:flex;align-items:center;gap:12px;margin:80px 0 28px;padding-top:32px;border-top:1px solid var(--line);}
+  .sec-num{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--blue);letter-spacing:.08em;padding:4px 8px;background:var(--blue-dim);border-radius:5px;}
+  .sec-head h2{font-size:20px;font-weight:900;letter-spacing:-.02em;}
+  .sec-label{margin-left:auto;font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--ink-3);letter-spacing:.1em;text-transform:uppercase;}
 
-  /* about */
-  .about p{ color:var(--ink-soft); font-weight:500; font-size:15.5px; margin-bottom:16px; max-width:620px; }
-  .about strong{ color:var(--ink); font-weight:800; }
+  /* ── ABOUT ───────────────────────────────── */
+  .about-body p{font-size:15px;color:var(--ink-2);margin-bottom:15px;max-width:580px;}
+  .about-body strong{color:var(--ink);font-weight:800;}
+  .stack-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:22px;}
+  .tag{font-family:var(--mono);font-size:11px;font-weight:700;padding:5px 10px;border-radius:6px;background:var(--surface);border:1px solid var(--line);color:var(--ink-2);letter-spacing:.02em;}
+  .tag.hi{background:var(--blue);color:#fff;border-color:var(--blue);}
 
-  .stack-row{ display:flex; flex-wrap:wrap; gap:8px; margin-top:22px; }
-  .stack{
-    font-family:var(--mono); font-size:12px; font-weight:600; padding:6px 11px;
-    background:#F0F2F4; border-radius:6px; color:var(--ink);
-    border:1px solid var(--line);
-  }
-  .stack.main{
-    background:var(--blue); color:#fff; border-color:var(--blue);
-  }
-
-  /* projects */
-  .project{
-    border:1px solid var(--line); border-radius:14px;
-    padding: 26px 28px; margin-bottom:18px;
-    background:var(--bg-panel);
-    transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
-    cursor:pointer; display:block; color:inherit; text-decoration:none;
-  }
-  .project:hover{
-    border-color:var(--blue); transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(8,136,246,.1);
-  }
-  .project-top{ display:flex; align-items:flex-start; justify-content:space-between; gap:16px; margin-bottom:10px; }
-  .project-title{ font-size:18px; font-weight:800; letter-spacing:-0.01em; }
-  .project-arrow{
-    font-size:16px; color:var(--ink-soft); margin-top:2px; flex-shrink:0;
-    transition: color .15s, transform .15s;
-  }
-  .project:hover .project-arrow{ color:var(--blue); transform:translate(2px,-2px); }
-  .project-tag{
-    font-family:var(--mono); font-size:11px; white-space:nowrap;
-    padding:4px 10px; border-radius:100px; background:rgba(8,136,246,.1); color:var(--blue-deep);
-    margin-top:2px;
-  }
-  .project-meta{ display:flex; align-items:center; gap:10px; margin-bottom:12px; flex-wrap:wrap; }
-  .project-role{ font-family:var(--mono); font-size:11.5px; font-weight:700; color:var(--blue-deep); }
-  .project p.desc{ font-size:14.5px; font-weight:500; color:var(--ink-soft); margin-bottom:14px; }
-  .project-foot{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; }
-  .project-stack{ display:flex; flex-wrap:wrap; gap:6px; }
-  .project-stack span{
-    font-family:var(--mono); font-size:11px; font-weight:600; color:var(--ink-soft);
-    border:1px solid var(--line); padding:3px 8px; border-radius:5px;
-  }
-  .project-award{ font-family:var(--mono); font-size:11.5px; font-weight:700; color:var(--amber); }
-  .no-link{ cursor:default; }
-  .no-link .project-arrow{ display:none; }
-
-  /* awards */
+  /* ── AWARD CARDS ─────────────────────────── */
   .award-card{
-    display:flex; gap:18px; align-items:flex-start;
-    border:1px solid var(--line); border-radius:14px;
-    padding:22px 24px; margin-bottom:14px; background:var(--bg-panel);
+    display:flex;gap:16px;align-items:flex-start;
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px 22px;margin-bottom:12px;
+    box-shadow:var(--shadow-sm);
+    transition:border-color .2s,box-shadow .2s;
   }
-  .award-icon{
-    width:46px; height:46px; border-radius:12px; flex-shrink:0;
-    background:rgba(184,120,10,.12); display:flex; align-items:center; justify-content:center;
-    font-size:22px;
-  }
-  .award-body .award-title{ font-size:15.5px; font-weight:800; color:var(--ink); margin-bottom:4px; }
-  .award-body .award-meta{ font-family:var(--mono); font-size:11.5px; font-weight:700; color:var(--amber); margin-bottom:8px; }
-  .award-body .award-desc{ font-size:13.8px; font-weight:500; color:var(--ink-soft); }
+  .award-card:hover{border-color:rgba(8,128,240,.3);box-shadow:var(--shadow-md);}
+  .award-icon{width:42px;height:42px;border-radius:10px;flex-shrink:0;background:var(--gold-bg);display:flex;align-items:center;justify-content:center;font-size:20px;}
+  .award-body{flex:1;min-width:0;}
+  .award-title{font-size:14.5px;font-weight:800;color:var(--ink);margin-bottom:3px;}
+  .award-meta{font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--gold);margin-bottom:7px;letter-spacing:.03em;}
+  .award-desc{font-size:13.5px;font-weight:500;color:var(--ink-3);line-height:1.55;}
 
-  /* contact */
+  /* ── PROJECT CARDS ───────────────────────── */
+  .project{
+    display:block;color:inherit;
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 24px;margin-bottom:14px;
+    box-shadow:var(--shadow-sm);
+    transition:border-color .2s,transform .2s,box-shadow .2s;
+    position:relative;overflow:hidden;
+  }
+  .project::before{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+    background:var(--blue);opacity:0;transition:opacity .2s;
+    border-radius:3px 0 0 3px;
+  }
+  .project:hover{border-color:rgba(8,128,240,.25);transform:translateY(-1px);box-shadow:var(--shadow-md);}
+  .project:hover::before{opacity:1;}
+  .project.no-link{cursor:default;}
+  .project.no-link:hover{transform:none;border-color:var(--line);box-shadow:var(--shadow-sm);}
+  .project.no-link::before{display:none;}
+  .proj-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:8px;}
+  .proj-title{font-size:16.5px;font-weight:900;letter-spacing:-.02em;}
+  .proj-arrow{font-size:14px;color:var(--ink-3);flex-shrink:0;margin-top:3px;transition:color .15s,transform .15s;}
+  .project:hover .proj-arrow{color:var(--blue);transform:translate(2px,-2px);}
+  .proj-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;}
+  .proj-tag{font-family:var(--mono);font-size:10px;font-weight:700;padding:3px 9px;border-radius:100px;background:var(--blue-dim);color:var(--blue-mid);letter-spacing:.04em;}
+  .proj-role{font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--ink-3);}
+  .proj-desc{font-size:13.8px;font-weight:500;color:var(--ink-2);margin-bottom:14px;line-height:1.6;}
+  .proj-foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;}
+  .proj-stack{display:flex;flex-wrap:wrap;gap:5px;}
+  .proj-stack span{font-family:var(--mono);font-size:10px;font-weight:700;color:var(--ink-3);border:1px solid var(--line);padding:2px 7px;border-radius:4px;background:var(--line-2);}
+  .proj-award{font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--gold);}
+
+  /* ── CONTACT ─────────────────────────────── */
   .contact-block{
-    margin-top:84px; padding: 40px 28px; border-radius:16px;
-    background: var(--ink); color:#fff;
+    margin-top:80px;padding:40px 32px;border-radius:18px;
+    background:linear-gradient(135deg,#0D1117 0%,#1A2030 100%);
+    color:#fff;border:1px solid rgba(255,255,255,.06);
+    box-shadow:0 16px 48px rgba(0,0,0,.2);
   }
-  .contact-block h3{ font-size:22px; font-weight:800; margin-bottom:10px; }
-  .contact-block p{ color:#C7CCD2; font-weight:500; font-size:14.5px; margin-bottom:20px; }
-  .contact-links{ display:flex; gap:12px; flex-wrap:wrap; }
+  .contact-block h3{font-size:22px;font-weight:900;margin-bottom:8px;letter-spacing:-.02em;}
+  .contact-block p{color:#9BA3AF;font-size:14px;margin-bottom:22px;}
+  .contact-links{display:flex;gap:10px;flex-wrap:wrap;}
   .contact-links a{
-    font-family:var(--mono); font-size:13px; font-weight:700; padding:10px 16px;
-    border:1px solid #4A5057; border-radius:8px; color:#fff;
-    transition: background .2s ease, border-color .2s ease;
+    font-family:var(--mono);font-size:12px;font-weight:700;padding:10px 16px;
+    border:1px solid rgba(255,255,255,.12);border-radius:9px;color:#fff;
+    transition:background .2s,border-color .2s,transform .15s;letter-spacing:.03em;
   }
-  .contact-links a:hover{ background:var(--blue); border-color:var(--blue); }
-  .footer{ text-align:center; padding:40px 0 0; font-family:var(--mono); font-size:11.5px; font-weight:600; color:var(--ink-soft); }
+  .contact-links a:hover{background:var(--blue);border-color:var(--blue);transform:translateY(-1px);}
+  .footer{text-align:center;padding:36px 0 0;font-family:var(--mono);font-size:11px;font-weight:700;color:var(--ink-3);letter-spacing:.04em;}
 
-  /* chatbot */
+  /* ── CHATBOT PANEL ───────────────────────── */
   .side-head{
-    padding: 26px 26px 18px; border-bottom:1px solid var(--line);
-    display:flex; align-items:center; gap:10px;
+    padding:22px 22px 16px;border-bottom:1px solid var(--line);
+    display:flex;align-items:center;gap:10px;flex-shrink:0;
   }
-  .side-head .led{ width:8px; height:8px; border-radius:50%; background:#2ECC71; box-shadow:0 0 0 3px rgba(46,204,113,.18); }
-  .side-head h3{ font-size:15px; font-weight:800; }
-  .side-head span{ font-family:var(--mono); font-size:11px; color:var(--ink-soft); margin-left:auto; }
+  .led{width:8px;height:8px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 3px rgba(34,197,94,.18);}
+  .side-head h3{font-size:14px;font-weight:900;letter-spacing:-.01em;}
+  .side-badge{margin-left:auto;font-family:var(--mono);font-size:9.5px;font-weight:700;color:var(--blue-mid);letter-spacing:.08em;padding:3px 7px;background:var(--blue-dim);border-radius:5px;}
+  .side-close{display:none;background:none;border:none;cursor:pointer;color:var(--ink-3);padding:4px;font-size:18px;line-height:1;margin-left:4px;}
 
-  .chat-log{
-    flex:1; overflow-y:auto; padding: 18px 22px; display:flex; flex-direction:column; gap:14px;
-  }
-  .msg{ max-width:90%; font-size:13.8px; line-height:1.55; }
-  .msg.bot{ background:#F0F2F4; padding:12px 14px; border-radius:12px 12px 12px 4px; align-self:flex-start; }
-  .msg.user{ background:var(--blue); color:#fff; padding:12px 14px; border-radius:12px 12px 4px 12px; align-self:flex-end; }
-  .msg.bot b{ color:var(--blue-deep); }
-  .msg.typing{ display:flex; gap:5px; padding:14px 16px; }
-  .msg.typing span{ animation: blink 1.2s infinite; font-size:8px; color:var(--ink-soft); }
-  .msg.typing .dot2{ animation-delay:.2s; }
-  .msg.typing .dot3{ animation-delay:.4s; }
-  @keyframes blink{ 0%,80%,100%{ opacity:.2; } 40%{ opacity:1; } }
+  .chat-log{flex:1;overflow-y:auto;padding:16px 18px;display:flex;flex-direction:column;gap:12px;}
+  .msg{max-width:88%;font-size:13.5px;line-height:1.58;}
+  .msg.bot{background:var(--line-2);padding:11px 13px;border-radius:12px 12px 12px 3px;align-self:flex-start;color:var(--ink);}
+  .msg.user{background:var(--blue);color:#fff;padding:11px 13px;border-radius:12px 12px 3px 12px;align-self:flex-end;}
+  .msg.typing{display:flex;gap:4px;padding:14px 14px;background:var(--line-2);border-radius:12px 12px 12px 3px;align-self:flex-start;width:56px;}
+  .msg.typing span{width:7px;height:7px;border-radius:50%;background:var(--ink-3);animation:blink 1.3s infinite;}
+  .msg.typing .d2{animation-delay:.22s;}
+  .msg.typing .d3{animation-delay:.44s;}
+  @keyframes blink{0%,80%,100%{opacity:.2;transform:scale(.85);}40%{opacity:1;transform:scale(1);}}
 
-  .suggest-row{ display:flex; flex-wrap:wrap; gap:6px; padding: 0 22px 14px; }
+  .suggest-row{display:flex;flex-wrap:wrap;gap:6px;padding:0 18px 12px;flex-shrink:0;}
   .suggest{
-    font-family:var(--mono); font-size:11px; padding:6px 10px;
-    border:1px solid var(--line); border-radius:100px; color:var(--ink-soft);
-    background:none; cursor:pointer; transition: all .15s ease;
+    font-family:var(--mono);font-size:10.5px;font-weight:700;padding:6px 10px;
+    border:1px solid var(--line);border-radius:100px;color:var(--ink-3);
+    background:none;cursor:pointer;transition:all .15s;letter-spacing:.02em;
   }
-  .suggest:hover{ border-color:var(--blue); color:var(--blue-deep); }
+  .suggest:hover{border-color:var(--blue);color:var(--blue-mid);background:var(--blue-dim);}
 
-  .chat-input-row{ display:flex; gap:8px; padding: 16px 22px; border-top:1px solid var(--line); }
+  .chat-input-row{display:flex;gap:8px;padding:14px 18px;border-top:1px solid var(--line);flex-shrink:0;background:var(--surface);}
   .chat-input-row input{
-    flex:1; border:1px solid var(--line); border-radius:10px; padding:11px 13px;
-    font-family:var(--sans); font-size:13.5px; background:var(--bg);
+    flex:1;border:1.5px solid var(--line);border-radius:10px;padding:10px 13px;
+    font-family:var(--sans);font-size:13px;background:var(--bg);color:var(--ink);font-weight:500;
+    transition:border-color .15s;
   }
-  .chat-input-row input:focus{ outline:none; border-color:var(--blue); }
-  .chat-input-row button{
-    background:var(--ink); color:#fff; border:none; border-radius:10px; padding:0 18px;
-    font-family:var(--mono); font-size:12px; cursor:pointer;
+  .chat-input-row input:focus{outline:none;border-color:var(--blue);}
+  .chat-input-row input::placeholder{color:var(--ink-3);}
+  .send-btn{
+    background:var(--ink);color:#fff;border:none;border-radius:10px;
+    padding:0 16px;font-family:var(--mono);font-size:11px;font-weight:700;cursor:pointer;
+    transition:background .15s,transform .1s;white-space:nowrap;letter-spacing:.04em;
   }
-  .chat-input-row button:hover{ background:var(--blue); }
-  .chat-input-row button:disabled{ opacity:.4; cursor:default; }
+  .send-btn:hover{background:var(--blue);}
+  .send-btn:active{transform:scale(.97);}
+  .send-btn:disabled{opacity:.35;cursor:default;}
 
+  /* ── MOBILE TOGGLE ───────────────────────── */
   .mobile-toggle{
-    display:none; position:fixed; right:18px; bottom:18px; z-index:60;
-    background:var(--ink); color:#fff; border:none; border-radius:100px;
-    padding:14px 20px; font-family:var(--mono); font-size:12.5px;
-    box-shadow:0 8px 24px rgba(0,0,0,.25); cursor:pointer; align-items:center; gap:8px;
+    display:none;position:fixed;right:16px;bottom:20px;z-index:60;
+    background:var(--ink);color:#fff;border:none;border-radius:100px;
+    padding:13px 18px;font-family:var(--mono);font-size:12px;font-weight:700;
+    box-shadow:0 8px 28px rgba(0,0,0,.28);cursor:pointer;align-items:center;gap:8px;
+    letter-spacing:.04em;transition:transform .2s,opacity .2s;
   }
-  .mobile-toggle .led{ width:7px; height:7px; border-radius:50%; background:#2ECC71; }
-  @media (max-width:980px){ .mobile-toggle{ display:inline-flex; } }
+  .mobile-toggle.hidden{opacity:0;pointer-events:none;transform:scale(.9);}
+
+  /* ── MOBILE ──────────────────────────────── */
+  @media(max-width:980px){
+    .shell{grid-template-columns:1fr;}
+    .main{border-right:none;padding-bottom:100px;}
+    .mobile-toggle{display:inline-flex;}
+
+    .side{
+      position:fixed;inset:0;height:100%;
+      max-height:0;overflow:hidden;
+      z-index:100;
+      transition:max-height .38s cubic-bezier(.4,0,.2,1);
+      border-top:none;
+    }
+    .side.open{max-height:100vh;}
+    .side-close{display:block;}
+  }
 </style>
 </head>
 <body>
-
 <div class="shell">
+
+  <!-- ══════════ MAIN ══════════ -->
   <main class="main">
     <div class="topbar">
       <span>Ryujee Kim · Portfolio</span>
-      <span class="dot">●</span>
-      <span>Seoul, KR</span>
+      <span class="topbar-dot"></span>
+      <span>Seoul, KR · 2026</span>
     </div>
 
-    <section class="section hero">
+    <!-- HERO -->
+    <section class="wrap hero">
       <div class="hero-top">
         <img class="avatar" src="https://avatars.githubusercontent.com/u/130418731?v=4" alt="Ryujee Kim" />
         <div class="eyebrow">Frontend Developer · PM</div>
       </div>
       <h1>맡은 일엔 끝까지,<br>기대 이상으로 해내는<br><span class="accent">개발자, 김류지</span>입니다.</h1>
       <div class="hero-tagline">주어진 역할의 110%를 채우고, PM과 프론트엔드 사이에서 서비스 전체를 봅니다.</div>
-      <p>숙명여자대학교 IT공학전공 재학 중이며, Flutter 기반 서비스의 PM 겸 프론트엔드 개발을 맡고 있습니다. 사용자의 문제를 기능이 아니라 흐름으로 먼저 이해하려 합니다.</p>
-      <div class="hero-meta">
-        <span class="chip main">Flutter / Dart</span>
-        <span class="chip">Sookmyung Women's Univ. · IT Engineering</span>
-        <span class="chip">TAVE 17기 기술처</span>
+      <p class="hero-desc">숙명여자대학교 IT공학전공 재학 중이며, Flutter 기반 서비스의 PM 겸 프론트엔드 개발을 맡고 있습니다. 사용자의 문제를 기능이 아니라 흐름으로 먼저 이해하려 합니다.</p>
+      <div class="hero-chips">
+        <span class="chip hi">Flutter / Dart</span>
+        <span class="chip">Sookmyung Women's Univ.</span>
+        <span class="chip">TAVE 17기 기술처장</span>
         <span class="chip">PM · Frontend</span>
       </div>
     </section>
 
-    <section class="section about">
-      <div class="head"><span class="num">01</span><h2>About</h2><span class="sub">PROFILE</span></div>
-      <p><strong>Flutter · Dart</strong>를 주 스택으로 모바일 프론트엔드 개발을 하고 있으며, Kotlin(Android Studio) 기반 안드로이드 앱과 React를 통한 웹 개발도 자신 있습니다.</p>
-      <p>PM으로서 프로젝트 전체 일정과 팀을 이끌어간 경험이 있고, 2년간 수학학원 강사로 근무하며 <strong>교육 도메인</strong>에 깊은 관심을 갖게 되었습니다. 자율주행 경진대회, 해커톤, HCI 캡스톤 등 다양한 형태의 프로젝트에서 <strong>아이디어를 실제로 동작하는 결과물로 만드는 과정</strong>을 반복해왔습니다.</p>
-      <p>대학생 IT연합 동아리 <strong>TAVE</strong>에서 기술처장을 맡아 회원들을 대상으로 세미나와 기술레터 등을 기획·작성하고 있습니다.</p>
-      <div class="stack-row">
-        <span class="stack main">Flutter</span>
-        <span class="stack main">Dart</span>
-        <span class="stack">Kotlin</span>
-        <span class="stack">JavaScript</span>
-        <span class="stack">React</span>
-        <span class="stack">HTML/CSS</span>
-        <span class="stack">Figma</span>
-        <span class="stack">Git</span>
-        <span class="stack">ROS2</span>
+    <!-- ABOUT -->
+    <section class="wrap">
+      <div class="sec-head"><span class="sec-num">01</span><h2>About</h2><span class="sec-label">Profile</span></div>
+      <div class="about-body">
+        <p><strong>Flutter · Dart</strong>를 주 스택으로 모바일 프론트엔드 개발을 하고 있으며, Kotlin(Android Studio) 기반 안드로이드 앱과 React를 통한 웹 개발도 자신 있습니다.</p>
+        <p>PM으로서 프로젝트 전체 일정과 팀을 이끌어간 경험이 있고, 2년간 수학학원 강사로 근무하며 <strong>교육 도메인</strong>에 깊은 관심을 갖게 되었습니다. 자율주행 경진대회, 해커톤, HCI 캡스톤 등 다양한 형태의 프로젝트에서 <strong>아이디어를 실제로 동작하는 결과물로 만드는 과정</strong>을 반복해왔습니다.</p>
+        <p>대학생 IT연합 동아리 <strong>TAVE</strong>에서 기술처장을 맡아 회원들을 대상으로 세미나와 기술레터 등을 기획·작성하고 있습니다.</p>
+        <div class="stack-row">
+          <span class="tag hi">Flutter</span><span class="tag hi">Dart</span>
+          <span class="tag">Kotlin</span><span class="tag">JavaScript</span><span class="tag">React</span>
+          <span class="tag">HTML/CSS</span><span class="tag">Figma</span><span class="tag">Git</span><span class="tag">ROS2</span>
+        </div>
       </div>
     </section>
 
-    <section class="section awards">
-      <div class="head"><span class="num">02</span><h2>Awards</h2><span class="sub">RECOGNITION</span></div>
+    <!-- AWARDS -->
+    <section class="wrap">
+      <div class="sec-head"><span class="sec-num">02</span><h2>Awards</h2><span class="sec-label">Recognition</span></div>
 
       <div class="award-card">
         <div class="award-icon">🏆</div>
         <div class="award-body">
           <div class="award-title">국회의원상 · 최우수상 · 인기상</div>
           <div class="award-meta">제 2회 전국대학 소프트웨어 성과공유포럼 · 이닝로그</div>
-          <div class="award-desc">야구 직관 기록 앱 이닝로그로 전국 단위 대회에서 3관왕을 달성했습니다. 초기 기획부터 시작해, 홀로 프론트엔드 개발 과정을 진행했습니다.</div>
+          <div class="award-desc">야구 직관 기록 앱 이닝로그로 전국 단위 대회에서 3관왕을 달성했습니다. 기획부터 프론트엔드 개발까지 전 과정을 이끌었습니다.</div>
         </div>
       </div>
-
       <div class="award-card">
         <div class="award-icon">🥇</div>
         <div class="award-body">
@@ -314,7 +282,6 @@
           <div class="award-desc">일기를 AI로 네 컷 웹툰으로 변환해주는 서비스를 24시간 해커톤 안에 기획·구현해 금상을 수상했습니다.</div>
         </div>
       </div>
-
       <div class="award-card">
         <div class="award-icon">🎖️</div>
         <div class="award-body">
@@ -323,16 +290,14 @@
           <div class="award-desc">디지털 소외 계층을 위한 모바일 타자 연습 앱으로 장려상을 수상했습니다.</div>
         </div>
       </div>
-
       <div class="award-card">
         <div class="award-icon">🚗</div>
         <div class="award-body">
           <div class="award-title">예선 진출</div>
-          <div class="award-meta">제 9회 국민대 자율주행 경진대회 · 팀 Bruny</div>
+          <div class="award-meta">제 9회 국민대 자율주행 경진대회</div>
           <div class="award-desc">ROS2 기반 제어·판단 로직 설계를 담당해 예선 라운드에 진출했습니다.</div>
         </div>
       </div>
-
       <div class="award-card">
         <div class="award-icon">💡</div>
         <div class="award-body">
@@ -343,149 +308,110 @@
       </div>
     </section>
 
-    <section class="section projects">
-      <div class="head"><span class="num">03</span><h2>Projects</h2><span class="sub">SELECTED WORK</span></div>
+    <!-- PROJECTS -->
+    <section class="wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>Projects</h2><span class="sec-label">Selected Work</span></div>
 
       <div class="project no-link">
-        <div class="project-top">
-          <div class="project-title">Polight</div>
-        </div>
-        <div class="project-meta">
-          <span class="project-tag">Android / iOS</span>
-          <span class="project-role">PM · Frontend — 졸업 프로젝트</span>
-        </div>
-        <p class="desc">여행자보험 추천과 AI 챗봇 상담을 결합한 Flutter 앱. 메인 화면 UX 설계부터 병원 검색(Google Places API) 연동까지 직접 담당했습니다. FIN:NECT Challenge 예선을 통과해 본선을 준비하고 있습니다.</p>
-        <div class="project-foot">
-          <div class="project-stack"><span>Flutter</span><span>Dart</span><span>Google Places API</span></div>
-          <div class="project-award">FIN:NECT Challenge 본선 진출</div>
+        <div class="proj-top"><div class="proj-title">Polight</div></div>
+        <div class="proj-meta"><span class="proj-tag">Android / iOS</span><span class="proj-role">PM · Frontend — 졸업 프로젝트</span></div>
+        <p class="proj-desc">여행자보험 추천과 AI 챗봇 상담을 결합한 Flutter 앱. 메인 화면 UX 설계부터 병원 검색(Google Places API) 연동까지 직접 담당했습니다. FIN:NECT Challenge 예선을 통과해 본선을 준비하고 있습니다.</p>
+        <div class="proj-foot">
+          <div class="proj-stack"><span>Flutter</span><span>Dart</span><span>Google Places API</span></div>
+          <div class="proj-award">FIN:NECT Challenge 본선 진출</div>
         </div>
       </div>
 
       <a class="project" href="https://github.com/InningLog/InningLog_FE" target="_blank" rel="noopener">
-        <div class="project-top">
-          <div class="project-title">이닝로그 (InningLog)</div>
-          <span class="project-arrow">↗</span>
-        </div>
-        <div class="project-meta">
-          <span class="project-tag">Android / iOS / Web</span>
-          <span class="project-role">Frontend</span>
-        </div>
-        <p class="desc">야구 직관의 순간을 기록하고 분석하는 야구팬 전용 리포트 앱. 전국대학 소프트웨어 성과공유포럼에서 국회의원상·최우수상·인기상을 동시에 수상했습니다. 실출시 후 베타테스트 기간을 거쳤고, 사용자 피드백 반영 수정을 통해 실출시를 준비하고 있습니다.</p>
-        <div class="project-foot">
-          <div class="project-stack"><span>Flutter</span><span>Dart</span></div>
-          <div class="project-award">국회의원상 · 최우수상 · 인기상</div>
+        <div class="proj-top"><div class="proj-title">이닝로그 (InningLog)</div><span class="proj-arrow">↗</span></div>
+        <div class="proj-meta"><span class="proj-tag">Android / iOS / Web</span><span class="proj-role">Frontend</span></div>
+        <p class="proj-desc">야구 직관의 순간을 기록하고 분석하는 야구팬 전용 리포트 앱. 실출시 후 베타테스트를 거쳐 사용자 피드백을 반영한 재출시를 준비하고 있습니다. 전국대학 소프트웨어 성과공유포럼에서 3관왕을 수상했습니다.</p>
+        <div class="proj-foot">
+          <div class="proj-stack"><span>Flutter</span><span>Dart</span><span>AWS S3</span><span>Amplitude</span></div>
+          <div class="proj-award">국회의원상 · 최우수상 · 인기상</div>
         </div>
       </a>
 
       <div class="project no-link">
-        <div class="project-top">
-          <div class="project-title">네컷 일기</div>
-        </div>
-        <div class="project-meta">
-          <span class="project-tag">Android / iOS</span>
-          <span class="project-role">Frontend — Uni-DTHON</span>
-        </div>
-        <p class="desc">하루의 일기를 작성하면 AI가 네 컷 웹툰으로 바꿔주는 기록 앱. Uni-DTHON 해커톤에서 금상을 수상했습니다.</p>
-        <div class="project-foot">
-          <div class="project-stack"><span>Flutter</span><span>Dart</span></div>
-          <div class="project-award">제 5회 Uni-DTHON 금상</div>
+        <div class="proj-top"><div class="proj-title">네컷 일기</div></div>
+        <div class="proj-meta"><span class="proj-tag">Android / iOS</span><span class="proj-role">Frontend — Uni-DTHON</span></div>
+        <p class="proj-desc">하루의 일기를 작성하면 AI가 네 컷 웹툰으로 바꿔주는 기록 앱. Uni-DTHON 해커톤에서 금상을 수상했습니다.</p>
+        <div class="proj-foot">
+          <div class="proj-stack"><span>Flutter</span><span>Dart</span></div>
+          <div class="proj-award">제 5회 Uni-DTHON 금상</div>
         </div>
       </div>
 
       <div class="project no-link">
-        <div class="project-top">
-          <div class="project-title">국민대 자율주행 경진대회</div>
-        </div>
-        <div class="project-meta">
-          <span class="project-tag">Robotics</span>
-          <span class="project-role">제어 · 판단 담당</span>
-        </div>
-        <p class="desc">ROS2 Humble 기반 자율주행 차량의 상태머신과 신호 판단 로직(TrafficLightJudge), Pure Pursuit + PID 제어를 설계·구현했습니다.</p>
-        <div class="project-foot">
-          <div class="project-stack"><span>ROS2</span><span>Python</span><span>Pure Pursuit</span><span>PID</span></div>
-          <div class="project-award">제 9회 국민대 자율주행 경진대회</div>
+        <div class="proj-top"><div class="proj-title">국민대 자율주행 경진대회</div></div>
+        <div class="proj-meta"><span class="proj-tag">Robotics</span><span class="proj-role">제어 · 판단 담당</span></div>
+        <p class="proj-desc">ROS2 Humble 기반 자율주행 차량의 상태머신과 신호 판단 로직(TrafficLightJudge), Pure Pursuit + PID 제어를 설계·구현했습니다.</p>
+        <div class="proj-foot">
+          <div class="proj-stack"><span>ROS2</span><span>Python</span><span>Pure Pursuit</span><span>PID</span></div>
+          <div class="proj-award">제 9회 국민대 자율주행 경진대회</div>
         </div>
       </div>
 
       <a class="project" href="https://github.com/UMC-UPSTYLE/upstyle-android" target="_blank" rel="noopener">
-        <div class="project-top">
-          <div class="project-title">UPSTYLE</div>
-          <span class="project-arrow">↗</span>
-        </div>
-        <div class="project-meta">
-          <span class="project-tag">Android</span>
-          <span class="project-role">Frontend — UMC 7기 PM DAY</span>
-        </div>
-        <p class="desc">일상 속 패션 스타일을 기록하고 관리할 수 있는 안드로이드 앱.</p>
-        <div class="project-foot">
-          <div class="project-stack"><span>Kotlin</span></div>
-        </div>
+        <div class="proj-top"><div class="proj-title">UPSTYLE</div><span class="proj-arrow">↗</span></div>
+        <div class="proj-meta"><span class="proj-tag">Android</span><span class="proj-role">Frontend — UMC 7기</span></div>
+        <p class="proj-desc">일상 속 패션 스타일을 기록하고 관리할 수 있는 안드로이드 앱.</p>
+        <div class="proj-foot"><div class="proj-stack"><span>Kotlin</span></div></div>
       </a>
 
       <a class="project" href="https://github.com/ryujeeKim/2023-IPS-HotPotatoes" target="_blank" rel="noopener">
-        <div class="project-top">
-          <div class="project-title">타자회관</div>
-          <span class="project-arrow">↗</span>
-        </div>
-        <div class="project-meta">
-          <span class="project-tag">Android</span>
-          <span class="project-role">Frontend</span>
-        </div>
-        <p class="desc">디지털 소외 계층을 위한 모바일 타자 연습 앱.</p>
-        <div class="project-foot">
-          <div class="project-stack"><span>Java</span></div>
-          <div class="project-award">제 3회 숙명여대 IPS대회 장려상</div>
+        <div class="proj-top"><div class="proj-title">타자회관</div><span class="proj-arrow">↗</span></div>
+        <div class="proj-meta"><span class="proj-tag">Android</span><span class="proj-role">Frontend</span></div>
+        <p class="proj-desc">디지털 소외 계층을 위한 모바일 타자 연습 앱.</p>
+        <div class="proj-foot">
+          <div class="proj-stack"><span>Java</span></div>
+          <div class="proj-award">제 3회 숙명여대 IPS대회 장려상</div>
         </div>
       </a>
 
       <a class="project" href="https://minzero31.github.io/2024-the-night-of-ai-it.github.io/" target="_blank" rel="noopener">
-        <div class="project-top">
-          <div class="project-title">숙명여대 2024 AI/IT인의 밤</div>
-          <span class="project-arrow">↗</span>
-        </div>
-        <div class="project-meta">
-          <span class="project-tag">Web</span>
-          <span class="project-role">Frontend</span>
-        </div>
-        <p class="desc">숙명여대 AI/IT인의 밤 행사를 위한 공식 웹사이트. 학생회 학생들과 함께 개발하였으며, React로 직접 기획·디자인·개발했습니다.</p>
-        <div class="project-foot">
-          <div class="project-stack"><span>React</span><span>JavaScript</span></div>
-        </div>
+        <div class="proj-top"><div class="proj-title">숙명여대 2024 AI/IT인의 밤</div><span class="proj-arrow">↗</span></div>
+        <div class="proj-meta"><span class="proj-tag">Web</span><span class="proj-role">Frontend</span></div>
+        <p class="proj-desc">숙명여대 AI/IT인의 밤 행사 공식 웹사이트. 학생회 학생들과 함께 React로 기획·디자인·개발했습니다.</p>
+        <div class="proj-foot"><div class="proj-stack"><span>React</span><span>JavaScript</span></div></div>
       </a>
     </section>
 
-    <section class="section">
+    <!-- CONTACT -->
+    <section class="wrap">
       <div class="contact-block">
         <h3>같이 만들어볼 일이 있다면</h3>
         <p>새로운 프로젝트, 협업, 채용 제안 모두 환영합니다.</p>
         <div class="contact-links">
           <a href="mailto:ryujee7566@gmail.com">ryujee7566@gmail.com</a>
           <a href="https://github.com/ryujeeKim" target="_blank">GitHub ↗</a>
+          <a href="https://little-puma-539.notion.site/16327fdeafb980ebb02aca6c1eb68997" target="_blank">Notion ↗</a>
         </div>
       </div>
       <div class="footer">© 2026 Ryujee Kim — 맡은 일엔 끝까지, 기대 이상으로.</div>
     </section>
   </main>
 
-  <!-- CHATBOT -->
+  <!-- ══════════ CHATBOT ══════════ -->
   <aside class="side" id="sidePanel">
     <div class="side-head">
       <span class="led"></span>
       <h3>류지에게 물어보기</h3>
-      <span>AI</span>
+      <span class="side-badge">AI</span>
+      <button class="side-close" id="sideClose" aria-label="닫기">✕</button>
     </div>
     <div class="chat-log" id="chatLog">
       <div class="msg bot">안녕하세요! 저는 류지의 포트폴리오 챗봇이에요. 프로젝트, 기술 스택, 수상 경력, 연락처 등 궁금한 걸 물어보세요 🙂</div>
     </div>
     <div class="suggest-row" id="suggestRow">
-      <button class="suggest" data-q="가장 자신 있는 프로젝트는?">자신있는 프로젝트는?</button>
-      <button class="suggest" data-q="주 기술 스택이 뭐야?">주 기술 스택은?</button>
+      <button class="suggest" data-q="가장 자신 있는 프로젝트는?">자신있는 프로젝트?</button>
+      <button class="suggest" data-q="주 기술 스택이 뭐야?">기술 스택</button>
       <button class="suggest" data-q="수상 경력 알려줘">수상 경력</button>
       <button class="suggest" data-q="연락처 알려줘">연락처</button>
     </div>
     <div class="chat-input-row">
       <input id="chatInput" type="text" placeholder="예: Polight가 뭐야?" />
-      <button id="chatSend">전송</button>
+      <button class="send-btn" id="chatSend">전송</button>
     </div>
   </aside>
 </div>
@@ -497,105 +423,106 @@
 방문자가 류지에 대해 물어보면 아래 정보를 바탕으로 친근하고 간결한 존댓말로 답해.
 정보에 없는 내용은 추측하지 말고, 모른다고 솔직히 말하고 이메일로 문의해보라고 안내해.
 답변은 2~5문장 정도로 짧고 명확하게 작성해.
- 
+
 [기본 정보]
 - 이름: 김류지 (Ryujee Kim)
-- 소속: 숙명여자대학교 ICT융합공학부 IT공학전공 4학년 
+- 소속: 숙명여자대학교 ICT융합공학부 IT공학전공 4학년 (GPA 4.30)
 - 역할: Flutter/Dart 주 스택의 PM 겸 프론트엔드 개발자
 - 자격증: SQL 개발자 (한국데이터산업진흥원, 2026.03 취득)
 - 동아리: 대학생 IT연합 동아리 TAVE 17기 기술처장 (15기 멤버로도 활동)
   → 회원 대상 프론트엔드 세미나 기획·진행, 기술 레터 작성, 인스타그램 @wave__tave 운영
 - 이메일: ryujee7566@gmail.com
 - GitHub: https://github.com/ryujeeKim
-- 관심사: 야구(LG 트윈스 팬), 반려견
- 
+- 관심사: 야구(LG 트윈스 팬), 반려견, 솔로 다이닝
+
 [교육 도메인 강점]
 류지는 교육 도메인에 실질적인 경험과 이해를 갖춘 개발자야.
-풀다(Pulda)처럼 중고등 내신 문제풀이 앱에서 프론트엔드 개발자이자 기획 기여자로 즉시 활약할 수 있는 배경을 갖고 있어.
- 
-1. 수학학원 강사 2년 (중고등 대상)
-   - 중학생·고등학생에게 수학을 직접 가르친 경험으로 학습자 행동, 문제풀이 패턴, 공부 흐름을 피부로 이해함
-   - 학생들이 어떤 화면에서 막히고 이탈하는지를 개발자 이전에 강사로서 먼저 알고 있음
-   - 내신 문제풀이 앱 UX 설계 시 실사용자(학생) 관점에서 바로 의견을 낼 수 있는 배경
-   - 학생이나 학부모 상담도 많이 진행한 경험이 있어서 , 그들이 무엇을 원하는지 잘 알 수 있어
- 
-2. 중학생 대상 코딩 봉사 (C언어·전공 개념 강의)
-   - 비전공자 학생에게 어려운 개념을 쉽게 풀어 설명한 경험
-   - 기술을 가르치고 전달하는 능력 → TAVE 세미나 기획·진행으로도 이어짐
- 
-3. TAVE 기술처장으로 세미나·기술레터 운영
-   - 개발 지식을 정리해 다른 사람에게 전달하는 경험을 꾸준히 쌓아옴
- 
+1. 수학학원 강사 2년 (중고등 대상) - 학습자 행동, 문제풀이 패턴을 강사로서 직접 이해함. 학생·학부모 상담 경험도 풍부해 실사용자 관점에서 교육 앱 UX 의견 제시 가능.
+2. 중학생 대상 코딩 봉사 (C언어·전공 개념 강의) - 비전공자에게 어려운 개념을 쉽게 설명한 경험.
+3. TAVE 기술처장으로 세미나·기술레터 운영 - 기술 전달 능력을 꾸준히 쌓아옴.
+
 [PM 경험]
 - Polight: PM·디자인·프론트엔드 전담. 사용자 인터뷰와 설문 분석 직접 수행, 결과를 UI에 반영. Figma 디자인 시스템 구성 후 코드로 구현.
 - Me-mory: 프론트엔드 개발 + PM 병행. 기획 단계부터 팀 방향 조율, 디자인·개발 일정 관리 전반 담당.
 - 단순 구현을 넘어 서비스 전체 흐름을 보는 시야를 갖고 있어 기획 기여도 가능함.
- 
+
 [기술 스택]
 주력: Flutter, Dart (iOS·Android 크로스플랫폼)
 그 외: Kotlin(Android Studio), React, JavaScript, HTML/CSS, Figma, Git, ROS2, Python, SQL
 실무 경험: go_router 라우팅 설계, shared_preferences 로컬 상태관리, AWS S3 Presigned URL 이미지 업로드, Amplitude 사용자 행동 로그 수집·분석
- 
+
 [프로젝트]
-1. Polight (FIN:NECT Challenge 본선 진행중) — PM·디자인·프론트엔드. 여행자보험 추천 + AI 챗봇 Flutter 앱. 사용자 인터뷰 기반 UX 설계, Google Places API 병원 검색 기능 담당.
-2. 이닝로그 (InningLog) — 프론트엔드 전담. 야구 직관 기록 앱(Flutter/Dart, Android·iOS·Web). go_router, AWS S3, Amplitude 적용. 실출시 후 베타테스트 완료, 사용자 피드백 반영 후 재출시 준비중. 전국대학 소프트웨어 성과공유포럼 3관왕(국회의원상·최우수상·인기상).
-3. 네컷 일기 — 프론트엔드. 일기를 AI가 네 컷 웹툰으로 바꿔주는 Flutter 앱. 제 5회 Uni-DTHON 금상.
-4. Me-mory — 프론트엔드 + PM. 양방향 카메라로 여행을 기록하고 지역 기반 일기를 남기는 서비스.
-5. 국민대 자율주행 경진대회 — 제어·판단 담당. ROS2 기반 상태머신, 신호등 판단 로직, Pure Pursuit + PID 제어 구현.
-6. 숙명여대 2024 AI/IT인의 밤 — React로 공식 행사 웹사이트 개발.
+1. Polight (FIN:NECT Challenge 본선 진행중) — PM·디자인·프론트엔드. 여행자보험 추천 + AI 챗봇 Flutter 앱.
+2. 이닝로그 (InningLog) — 프론트엔드 전담. 야구 직관 기록 앱(Flutter/Dart, Android·iOS·Web). go_router, AWS S3, Amplitude 적용. 실출시 후 베타테스트 완료, 재출시 준비중. 전국대학 소프트웨어 성과공유포럼 3관왕.
+3. 네컷 일기 — 일기를 AI가 네 컷 웹툰으로 바꿔주는 Flutter 앱. Uni-DTHON 금상.
+4. Me-mory — 프론트엔드 + PM. 양방향 카메라 여행 기록 서비스.
+5. 국민대 자율주행 경진대회 — 제어·판단 담당. ROS2 기반 상태머신, Pure Pursuit + PID 제어 구현.
+6. 숙명여대 2024 AI/IT인의 밤 — React 공식 행사 웹사이트.
 7. UPSTYLE — Kotlin 안드로이드 패션 스타일 기록 앱. UMC 7기.
 8. 타자회관 — 디지털 소외 계층용 Java 타자 연습 앱. 숙명여대 IPS대회 장려상.
-9. 이혼숙려홈 — 부부 갈등 중재 Flutter 앱. 2026 Mixup 에이전트 해커톤.
-10. AdPeek — EEG + 아이트래킹 광고 효과 분석 HCI 캡스톤.
- 
+
 [수상 경력]
 - 전국대학 소프트웨어 성과공유포럼: 국회의원상·최우수상·인기상 (이닝로그)
 - 제 5회 Uni-DTHON: 금상 (네컷 일기)
 - 숙명여대 2023 IPS대회: 장려상 (타자회관)
 - 국민대 자율주행 경진대회: 예선 진출
 - FIN:NECT Challenge: 예선 합격, 본선 진행중 (Polight)
- 
+
 [자기소개 키워드]
 - "항상 주어진 일의 110% 열일하는 개발자"
 - "한 가지씩 더 해보자는 마음가짐"
 - "코드 한 줄보다 그 코드가 만들어내는 경험에 집중하는 개발자"
-- "모르는 것 앞에서 멈추기보다 일단 부딪히고 하나씩 해결하는 개발 방식"
-- 재수 10개월 동안 한 달에 3일만 핸드폰 사용, 6시간 수면 유지 → 끝까지 버티는 끈기
+- 재수 10개월 동안 한 달에 3일만 핸드폰 사용 → 끝까지 버티는 끈기
 - 4일간 총 6시간 수면으로 두 프로젝트 동시 완수한 경험`;
+
   const chatLog = document.getElementById('chatLog');
   const chatInput = document.getElementById('chatInput');
   const chatSendBtn = document.getElementById('chatSend');
+  const sidePanel = document.getElementById('sidePanel');
+  const mobileToggle = document.getElementById('mobileToggle');
   let conversationHistory = [];
 
-  function addMsg(text, who){
-    const div = document.createElement('div');
-    div.className = 'msg ' + who;
-    div.innerHTML = text;
-    chatLog.appendChild(div);
-    chatLog.scrollTop = chatLog.scrollHeight;
-    return div;
+  function openPanel(){
+    sidePanel.classList.add('open');
+    mobileToggle.classList.add('hidden');
+    setTimeout(() => chatInput.focus(), 400);
+  }
+  function closePanel(){
+    sidePanel.classList.remove('open');
+    mobileToggle.classList.remove('hidden');
   }
 
-  function addTypingIndicator(){
-    const div = document.createElement('div');
-    div.className = 'msg bot typing';
-    div.innerHTML = '<span class="dot1">●</span><span class="dot2">●</span><span class="dot3">●</span>';
-    chatLog.appendChild(div);
+  mobileToggle.addEventListener('click', openPanel);
+  document.getElementById('sideClose').addEventListener('click', closePanel);
+
+  function addMsg(html, who){
+    const d = document.createElement('div');
+    d.className = 'msg ' + who;
+    d.innerHTML = html;
+    chatLog.appendChild(d);
     chatLog.scrollTop = chatLog.scrollHeight;
-    return div;
+    return d;
+  }
+  function addTyping(){
+    const d = document.createElement('div');
+    d.className = 'msg typing';
+    d.innerHTML = '<span></span><span class="d2"></span><span class="d3"></span>';
+    chatLog.appendChild(d);
+    chatLog.scrollTop = chatLog.scrollHeight;
+    return d;
   }
 
   async function askLLM(question){
-    conversationHistory.push({ role: 'user', content: question });
-    const response = await fetch('/api/chat', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ system: SYSTEM_PROMPT, messages: conversationHistory })
+    conversationHistory.push({role:'user',content:question});
+    const res = await fetch('/api/chat',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({system:SYSTEM_PROMPT,messages:conversationHistory})
     });
-    if(!response.ok) throw new Error('API request failed: ' + response.status);
-    const data = await response.json();
-    const answer = (data.answer || '죄송해요, 답변을 가져오지 못했어요.').trim();
-    conversationHistory.push({ role: 'assistant', content: answer });
+    if(!res.ok) throw new Error(res.status);
+    const data = await res.json();
+    const answer = (data.answer||'죄송해요, 답변을 가져오지 못했어요.').trim();
+    conversationHistory.push({role:'assistant',content:answer});
     return answer;
   }
 
@@ -604,28 +531,25 @@
     addMsg(q.replace(/</g,'&lt;'), 'user');
     chatInput.value = '';
     chatSendBtn.disabled = true;
-    const typing = addTypingIndicator();
+    const typing = addTyping();
     try{
       const answer = await askLLM(q);
       typing.remove();
-      addMsg(answer.replace(/\n/g, '<br>'), 'bot');
-    }catch(err){
+      addMsg(answer.replace(/\n/g,'<br>'), 'bot');
+    }catch(e){
       typing.remove();
-      addMsg('연결에 문제가 생겼어요 🙏 잠시 후 다시 시도해주시거나, ryujee7566@gmail.com 으로 직접 연락해주세요.', 'bot');
+      addMsg('연결에 문제가 생겼어요 🙏 ryujee7566@gmail.com 으로 직접 연락해주세요.','bot');
     }finally{
       chatSendBtn.disabled = false;
       chatInput.focus();
     }
   }
 
-  chatSendBtn.addEventListener('click', () => handleAsk(chatInput.value));
-  chatInput.addEventListener('keydown', e => { if(e.key === 'Enter') handleAsk(chatInput.value); });
-  document.getElementById('suggestRow').addEventListener('click', e => {
+  chatSendBtn.addEventListener('click', ()=>handleAsk(chatInput.value));
+  chatInput.addEventListener('keydown', e=>{if(e.key==='Enter')handleAsk(chatInput.value);});
+  document.getElementById('suggestRow').addEventListener('click', e=>{
     if(e.target.classList.contains('suggest')) handleAsk(e.target.dataset.q);
   });
-
-  const sidePanel = document.getElementById('sidePanel');
-  document.getElementById('mobileToggle').addEventListener('click', () => sidePanel.classList.toggle('open'));
 </script>
 </body>
 </html>
