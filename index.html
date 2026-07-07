@@ -3,10 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ryujee Kim — Frontend Developer</title>
+<title>Ryujee Kim — Frontend Developer · PM</title>
 <style>
-  @import url('https://cdnjs.cloudflare.com/ajax/libs/jetbrains-mono/2.304/jetbrains-mono.css');
-
   :root{
     --bg:#FAFAF8;
     --bg-panel:#FFFFFF;
@@ -30,10 +28,8 @@
     line-height:1.6;
     -webkit-font-smoothing:antialiased;
   }
-
   a{ color:inherit; text-decoration:none; }
 
-  /* ---------- layout shell ---------- */
   .shell{
     display:grid;
     grid-template-columns: 1fr 380px;
@@ -57,7 +53,6 @@
   .section{ max-width:760px; padding: 0 56px; margin: 0 auto; }
   @media (max-width: 700px){ .section{ padding:0 22px; } }
 
-  /* ---------- top label bar ---------- */
   .topbar{
     display:flex; align-items:center; justify-content:space-between;
     padding: 28px 56px 0;
@@ -68,7 +63,7 @@
   @media (max-width: 700px){ .topbar{ padding:22px 22px 0; } }
   .topbar .dot{ color:var(--blue); }
 
-  /* ---------- hero ---------- */
+  /* hero */
   .hero{ padding: 64px 0 56px; display:flex; flex-direction:column; }
   .hero-top{ display:flex; align-items:center; gap:18px; margin-bottom:30px; }
   .avatar{
@@ -77,7 +72,7 @@
   }
   .eyebrow{
     font-family:var(--mono); font-size:13px; color:var(--blue-deep);
-    letter-spacing:.08em; text-transform:uppercase; margin-bottom:0;
+    letter-spacing:.08em; text-transform:uppercase;
     display:flex; align-items:center; gap:10px;
   }
   .eyebrow::before{
@@ -85,24 +80,32 @@
     box-shadow:0 0 0 4px rgba(8,136,246,.15);
   }
   h1{
-    font-size: clamp(38px, 5.4vw, 60px);
+    font-size: clamp(36px, 5vw, 58px);
     font-weight:800; line-height:1.08; letter-spacing:-0.02em;
-    margin-bottom:22px;
+    margin-bottom:20px;
   }
   h1 .accent{ color:var(--blue); }
+
+  .hero-tagline{
+    font-size:17px; font-weight:600; color:var(--ink);
+    max-width:580px; margin-bottom:14px;
+    padding-left:14px; border-left:3px solid var(--blue);
+    line-height:1.5;
+  }
   .hero p{
-    font-size:17px; font-weight:500; color:var(--ink-soft); max-width:560px; margin-bottom:30px;
+    font-size:15.5px; font-weight:500; color:var(--ink-soft); max-width:560px; margin-bottom:28px;
   }
-  .hero-meta{
-    display:flex; flex-wrap:wrap; gap:10px;
-  }
+  .hero-meta{ display:flex; flex-wrap:wrap; gap:10px; }
   .chip{
     font-family:var(--mono); font-size:12px; font-weight:600; padding:7px 12px;
-    border:1px solid var(--line); border-radius:100px; color:var(--ink-deep,#2A2E33);
+    border:1px solid var(--line); border-radius:100px; color:#2A2E33;
     background:#F0F2F4;
   }
+  .chip.main{
+    background:var(--blue); color:#fff; border-color:var(--blue);
+  }
 
-  /* ---------- section heading ---------- */
+  /* section heading */
   .head{
     display:flex; align-items:baseline; gap:14px;
     margin: 84px 0 30px;
@@ -112,7 +115,7 @@
   .head h2{ font-size:22px; font-weight:800; letter-spacing:-0.01em; }
   .head .sub{ margin-left:auto; font-family:var(--mono); font-size:12px; color:var(--ink-soft); }
 
-  /* ---------- about ---------- */
+  /* about */
   .about p{ color:var(--ink-soft); font-weight:500; font-size:15.5px; margin-bottom:16px; max-width:620px; }
   .about strong{ color:var(--ink); font-weight:800; }
 
@@ -122,24 +125,36 @@
     background:#F0F2F4; border-radius:6px; color:var(--ink);
     border:1px solid var(--line);
   }
+  .stack.main{
+    background:var(--blue); color:#fff; border-color:var(--blue);
+  }
 
-  /* ---------- projects ---------- */
+  /* projects */
   .project{
     border:1px solid var(--line); border-radius:14px;
     padding: 26px 28px; margin-bottom:18px;
     background:var(--bg-panel);
-    transition: border-color .2s ease, transform .2s ease;
-    cursor:default;
+    transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+    cursor:pointer; display:block; color:inherit; text-decoration:none;
   }
-  .project:hover{ border-color:var(--blue); transform: translateY(-2px); }
+  .project:hover{
+    border-color:var(--blue); transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(8,136,246,.1);
+  }
   .project-top{ display:flex; align-items:flex-start; justify-content:space-between; gap:16px; margin-bottom:10px; }
   .project-title{ font-size:18px; font-weight:800; letter-spacing:-0.01em; }
+  .project-arrow{
+    font-size:16px; color:var(--ink-soft); margin-top:2px; flex-shrink:0;
+    transition: color .15s, transform .15s;
+  }
+  .project:hover .project-arrow{ color:var(--blue); transform:translate(2px,-2px); }
   .project-tag{
     font-family:var(--mono); font-size:11px; white-space:nowrap;
     padding:4px 10px; border-radius:100px; background:rgba(8,136,246,.1); color:var(--blue-deep);
     margin-top:2px;
   }
-  .project-role{ font-family:var(--mono); font-size:11.5px; font-weight:700; color:var(--blue-deep); margin-bottom:12px; }
+  .project-meta{ display:flex; align-items:center; gap:10px; margin-bottom:12px; flex-wrap:wrap; }
+  .project-role{ font-family:var(--mono); font-size:11.5px; font-weight:700; color:var(--blue-deep); }
   .project p.desc{ font-size:14.5px; font-weight:500; color:var(--ink-soft); margin-bottom:14px; }
   .project-foot{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; }
   .project-stack{ display:flex; flex-wrap:wrap; gap:6px; }
@@ -148,8 +163,10 @@
     border:1px solid var(--line); padding:3px 8px; border-radius:5px;
   }
   .project-award{ font-family:var(--mono); font-size:11.5px; font-weight:700; color:var(--amber); }
+  .no-link{ cursor:default; }
+  .no-link .project-arrow{ display:none; }
 
-  /* ---------- awards / footer ---------- */
+  /* awards */
   .award-card{
     display:flex; gap:18px; align-items:flex-start;
     border:1px solid var(--line); border-radius:14px;
@@ -164,6 +181,7 @@
   .award-body .award-meta{ font-family:var(--mono); font-size:11.5px; font-weight:700; color:var(--amber); margin-bottom:8px; }
   .award-body .award-desc{ font-size:13.8px; font-weight:500; color:var(--ink-soft); }
 
+  /* contact */
   .contact-block{
     margin-top:84px; padding: 40px 28px; border-radius:16px;
     background: var(--ink); color:#fff;
@@ -177,10 +195,9 @@
     transition: background .2s ease, border-color .2s ease;
   }
   .contact-links a:hover{ background:var(--blue); border-color:var(--blue); }
-
   .footer{ text-align:center; padding:40px 0 0; font-family:var(--mono); font-size:11.5px; font-weight:600; color:var(--ink-soft); }
 
-  /* ---------- chatbot side panel ---------- */
+  /* chatbot */
   .side-head{
     padding: 26px 26px 18px; border-bottom:1px solid var(--line);
     display:flex; align-items:center; gap:10px;
@@ -193,14 +210,9 @@
     flex:1; overflow-y:auto; padding: 18px 22px; display:flex; flex-direction:column; gap:14px;
   }
   .msg{ max-width:90%; font-size:13.8px; line-height:1.55; }
-  .msg.bot{
-    background:#F0F2F4; padding:12px 14px; border-radius:12px 12px 12px 4px; align-self:flex-start;
-  }
-  .msg.user{
-    background:var(--blue); color:#fff; padding:12px 14px; border-radius:12px 12px 4px 12px; align-self:flex-end;
-  }
+  .msg.bot{ background:#F0F2F4; padding:12px 14px; border-radius:12px 12px 12px 4px; align-self:flex-start; }
+  .msg.user{ background:var(--blue); color:#fff; padding:12px 14px; border-radius:12px 12px 4px 12px; align-self:flex-end; }
   .msg.bot b{ color:var(--blue-deep); }
-
   .msg.typing{ display:flex; gap:5px; padding:14px 16px; }
   .msg.typing span{ animation: blink 1.2s infinite; font-size:8px; color:var(--ink-soft); }
   .msg.typing .dot2{ animation-delay:.2s; }
@@ -215,9 +227,7 @@
   }
   .suggest:hover{ border-color:var(--blue); color:var(--blue-deep); }
 
-  .chat-input-row{
-    display:flex; gap:8px; padding: 16px 22px; border-top:1px solid var(--line);
-  }
+  .chat-input-row{ display:flex; gap:8px; padding: 16px 22px; border-top:1px solid var(--line); }
   .chat-input-row input{
     flex:1; border:1px solid var(--line); border-radius:10px; padding:11px 13px;
     font-family:var(--sans); font-size:13.5px; background:var(--bg);
@@ -228,8 +238,8 @@
     font-family:var(--mono); font-size:12px; cursor:pointer;
   }
   .chat-input-row button:hover{ background:var(--blue); }
+  .chat-input-row button:disabled{ opacity:.4; cursor:default; }
 
-  /* mobile toggle */
   .mobile-toggle{
     display:none; position:fixed; right:18px; bottom:18px; z-index:60;
     background:var(--ink); color:#fff; border:none; border-radius:100px;
@@ -243,8 +253,6 @@
 <body>
 
 <div class="shell">
-
-  <!-- ================= MAIN ================= -->
   <main class="main">
     <div class="topbar">
       <span>Ryujee Kim · Portfolio</span>
@@ -257,12 +265,14 @@
         <img class="avatar" src="https://avatars.githubusercontent.com/u/130418731?v=4" alt="Ryujee Kim" />
         <div class="eyebrow">Frontend Developer · PM</div>
       </div>
-      <h1>문제를 끝까지 따라가서<br>구조로 풀어내는<br><span class="accent">개발자, 김류지</span>입니다.</h1>
+      <h1>맡은 일엔 끝까지,<br>기대 이상으로 해내는<br><span class="accent">개발자, 김류지</span>입니다.</h1>
+      <div class="hero-tagline">주어진 역할의 110%를 채우고, PM과 프론트엔드 사이에서 서비스 전체를 봅니다.</div>
       <p>숙명여자대학교 IT공학전공 재학 중이며, Flutter 기반 서비스의 PM 겸 프론트엔드 개발을 맡고 있습니다. 사용자의 문제를 기능이 아니라 흐름으로 먼저 이해하려 합니다.</p>
       <div class="hero-meta">
+        <span class="chip main">Flutter / Dart</span>
         <span class="chip">Sookmyung Women's Univ. · IT Engineering</span>
         <span class="chip">TAVE 17기 기술처</span>
-        <span class="chip">Flutter / Dart</span>
+        <span class="chip">PM · Frontend</span>
       </div>
     </section>
 
@@ -271,10 +281,15 @@
       <p>현재 여행자보험 추천 및 AI 챗봇 서비스 <strong>Polight</strong>를 졸업 프로젝트로 기획·개발하고 있으며, PM과 프론트엔드를 함께 맡아 서비스 기획부터 Flutter UI 구현까지 전 과정에 참여하고 있습니다.</p>
       <p>그 외에도 자율주행 경진대회, 해커톤, HCI 캡스톤 등 다양한 형태의 프로젝트에서 <strong>아이디어를 실제로 동작하는 결과물로 만드는 과정</strong>을 반복해왔습니다. 국민대 자율주행 경진대회에서는 제어·판단 로직을, 학내 기술 동아리 TAVE에서는 콘텐츠 운영과 커뮤니티 관리를 담당하고 있습니다.</p>
       <div class="stack-row">
-        <span class="stack">Flutter</span><span class="stack">Dart</span><span class="stack">Kotlin</span>
-        <span class="stack">JavaScript</span><span class="stack">React</span><span class="stack">HTML/CSS</span>
+        <span class="stack main">Flutter</span>
+        <span class="stack main">Dart</span>
+        <span class="stack">Kotlin</span>
+        <span class="stack">JavaScript</span>
+        <span class="stack">React</span>
+        <span class="stack">HTML/CSS</span>
         <span class="stack">Figma</span>
-        <span class="stack">Git</span><span class="stack">ROS2</span>
+        <span class="stack">Git</span>
+        <span class="stack">ROS2</span>
       </div>
     </section>
 
@@ -330,87 +345,103 @@
     <section class="section projects">
       <div class="head"><span class="num">03</span><h2>Projects</h2><span class="sub">SELECTED WORK</span></div>
 
-      <div class="project">
+      <a class="project" href="https://github.com/ryujeeKim" target="_blank" rel="noopener">
         <div class="project-top">
           <div class="project-title">Polight</div>
-          <div class="project-tag">본선 진행중</div>
+          <span class="project-arrow">↗</span>
         </div>
-        <div class="project-role">PM · Frontend — 졸업 프로젝트</div>
+        <div class="project-meta">
+          <span class="project-tag">본선 진행중</span>
+          <span class="project-role">PM · Frontend — 졸업 프로젝트</span>
+        </div>
         <p class="desc">여행자보험 추천과 AI 챗봇 상담을 결합한 Flutter 앱. 메인 화면 UX 설계부터 병원 검색(Google Places API) 연동까지 직접 담당했습니다. FIN:NECT Challenge 예선을 통과해 본선을 준비하고 있습니다.</p>
         <div class="project-foot">
-          <div class="project-stack"><span>Flutter</span><span>Google Places API</span></div>
+          <div class="project-stack"><span>Flutter</span><span>Dart</span><span>Google Places API</span></div>
           <div class="project-award">FIN:NECT Challenge 본선 진출</div>
         </div>
-      </div>
+      </a>
 
-      <div class="project">
+      <a class="project" href="https://github.com/InningLog/InningLog_FE" target="_blank" rel="noopener">
         <div class="project-top">
           <div class="project-title">이닝로그 (InningLog)</div>
-          <div class="project-tag">Android / iOS</div>
+          <span class="project-arrow">↗</span>
         </div>
-        <div class="project-role">Frontend</div>
+        <div class="project-meta">
+          <span class="project-tag">Android / iOS</span>
+          <span class="project-role">Frontend</span>
+        </div>
         <p class="desc">야구 직관의 순간을 기록하고 분석하는 야구팬 전용 리포트 앱. 전국대학 소프트웨어 성과공유포럼에서 국회의원상·최우수상·인기상을 동시에 수상했습니다.</p>
         <div class="project-foot">
-          <div class="project-stack"><span>Dart</span><span>Flutter</span></div>
+          <div class="project-stack"><span>Flutter</span><span>Dart</span></div>
           <div class="project-award">국회의원상 · 최우수상 · 인기상</div>
         </div>
-      </div>
+      </a>
 
-      <div class="project">
+      <a class="project" href="https://github.com/2025-UniD-Hackathon-Team3/Unid3FE" target="_blank" rel="noopener">
         <div class="project-top">
           <div class="project-title">네컷 일기</div>
-          <div class="project-tag">Android / iOS</div>
+          <span class="project-arrow">↗</span>
         </div>
-        <div class="project-role">Frontend — 2026 Mixup 해커톤 / Uni-DTHON</div>
+        <div class="project-meta">
+          <span class="project-tag">Android / iOS</span>
+          <span class="project-role">Frontend — Uni-DTHON</span>
+        </div>
         <p class="desc">하루의 일기를 작성하면 AI가 네 컷 웹툰으로 바꿔주는 기록 앱. Uni-DTHON 해커톤에서 금상을 수상했습니다.</p>
         <div class="project-foot">
           <div class="project-stack"><span>Flutter</span><span>Dart</span></div>
           <div class="project-award">제 5회 Uni-DTHON 금상</div>
         </div>
-      </div>
+      </a>
 
-      <div class="project">
+      <a class="project" href="https://github.com/ryujeeKim" target="_blank" rel="noopener">
         <div class="project-top">
           <div class="project-title">국민대 자율주행 경진대회</div>
-          <div class="project-tag">Robotics</div>
+          <span class="project-arrow">↗</span>
         </div>
-        <div class="project-role">제어/판단 담당 — 팀 Bruny(브루니)</div>
+        <div class="project-meta">
+          <span class="project-tag">Robotics</span>
+          <span class="project-role">제어/판단 담당 — 팀 Bruny</span>
+        </div>
         <p class="desc">ROS2 Humble 기반 자율주행 차량의 상태머신과 신호 판단 로직(TrafficLightJudge), Pure Pursuit + PID 제어를 설계·구현했습니다. 차선 인식 오류 디버깅까지 직접 담당했습니다.</p>
         <div class="project-foot">
           <div class="project-stack"><span>ROS2</span><span>Python</span><span>Pure Pursuit</span><span>PID</span></div>
           <div class="project-award">제 9회 국민대 자율주행 경진대회</div>
         </div>
-      </div>
+      </a>
 
-      <div class="project">
+      <a class="project" href="https://github.com/UMC-UPSTYLE/upstyle-android" target="_blank" rel="noopener">
         <div class="project-top">
           <div class="project-title">UPSTYLE</div>
-          <div class="project-tag">Android</div>
+          <span class="project-arrow">↗</span>
         </div>
-        <div class="project-role">Frontend — UMC 7기 PM DAY</div>
+        <div class="project-meta">
+          <span class="project-tag">Android</span>
+          <span class="project-role">Frontend — UMC 7기 PM DAY</span>
+        </div>
         <p class="desc">일상 속 패션 스타일을 기록하고 관리할 수 있는 안드로이드 앱.</p>
         <div class="project-foot">
           <div class="project-stack"><span>Kotlin</span></div>
-          <div class="project-award">UMC 7기</div>
         </div>
-      </div>
+      </a>
 
-      <div class="project">
+      <a class="project" href="https://github.com/ryujeeKim/2023-IPS-HotPotatoes" target="_blank" rel="noopener">
         <div class="project-top">
           <div class="project-title">타자회관</div>
-          <div class="project-tag">Android</div>
+          <span class="project-arrow">↗</span>
         </div>
-        <div class="project-role">Frontend</div>
+        <div class="project-meta">
+          <span class="project-tag">Android</span>
+          <span class="project-role">Frontend</span>
+        </div>
         <p class="desc">디지털 소외 계층을 위한 모바일 타자 연습 앱.</p>
         <div class="project-foot">
           <div class="project-stack"><span>Java</span></div>
           <div class="project-award">제 3회 숙명여대 IPS대회 장려상</div>
         </div>
-      </div>
+      </a>
     </section>
 
     <section class="section">
-
       <div class="contact-block">
         <h3>같이 만들어볼 일이 있다면</h3>
         <p>새로운 프로젝트, 협업, 채용 제안 모두 환영합니다.</p>
@@ -420,23 +451,23 @@
           <a href="https://little-puma-539.notion.site/16327fdeafb980ebb02aca6c1eb68997" target="_blank">Notion 포트폴리오 ↗</a>
         </div>
       </div>
-      <div class="footer">© 2026 Ryujee Kim — built with care, one inning at a time.</div>
+      <div class="footer">© 2026 Ryujee Kim — 맡은 일엔 끝까지, 기대 이상으로.</div>
     </section>
   </main>
 
-  <!-- ================= CHATBOT SIDE PANEL ================= -->
+  <!-- CHATBOT -->
   <aside class="side" id="sidePanel">
     <div class="side-head">
       <span class="led"></span>
       <h3>류지에게 물어보기</h3>
-      <span>BETA</span>
+      <span>AI</span>
     </div>
     <div class="chat-log" id="chatLog">
       <div class="msg bot">안녕하세요! 저는 류지의 포트폴리오 챗봇이에요. 프로젝트, 기술 스택, 수상 경력, 연락처 등 궁금한 걸 물어보세요 🙂</div>
     </div>
     <div class="suggest-row" id="suggestRow">
       <button class="suggest" data-q="가장 자신 있는 프로젝트는?">자신있는 프로젝트는?</button>
-      <button class="suggest" data-q="사용할 수 있는 기술 스택이 뭐야?">기술 스택은?</button>
+      <button class="suggest" data-q="주 기술 스택이 뭐야?">주 기술 스택은?</button>
       <button class="suggest" data-q="수상 경력 알려줘">수상 경력</button>
       <button class="suggest" data-q="연락처 알려줘">연락처</button>
     </div>
@@ -445,13 +476,11 @@
       <button id="chatSend">전송</button>
     </div>
   </aside>
-
 </div>
 
 <button class="mobile-toggle" id="mobileToggle"><span class="led"></span> 류지에게 물어보기</button>
 
 <script>
-  // ---------------- system context for the LLM ----------------
   const SYSTEM_PROMPT = `너는 류지(Ryujee Kim)의 개발자 포트폴리오 웹사이트에 들어있는 안내 챗봇이야.
 방문자가 류지에 대해 물어보면 아래 정보를 바탕으로 친근하고 간결한 존댓말로 답해.
 정보에 없는 내용은 추측하지 말고, 모른다고 솔직히 말하고 이메일로 문의해보라고 안내해.
@@ -460,25 +489,26 @@
 [기본 정보]
 - 이름: 김류지 (Ryujee Kim)
 - 소속: 숙명여자대학교 IT공학전공 재학생
-- 역할: Flutter 기반 서비스의 PM 겸 프론트엔드 개발자
+- 역할: Flutter/Dart 주 스택의 PM 겸 프론트엔드 개발자
 - 동아리: TAVE 17기 기술처 (15기 멤버로도 활동), 인스타그램 @wave__tave 운영
 - 이메일: ryujee7566@gmail.com
 - GitHub: https://github.com/ryujeeKim
 - Notion 포트폴리오: https://little-puma-539.notion.site/16327fdeafb980ebb02aca6c1eb68997
-- 관심사: 야구(LG 트윈스 팬, KBO 데이터 예측 모델 제작 경험), 반려견과 함께 지냄
+- 관심사: 야구(LG 트윈스 팬), 반려견, 솔로 다이닝
 
 [기술 스택]
-Flutter, Dart, Kotlin, JavaScript, React, HTML/CSS, Figma, Git, ROS2, Python
+주력: Flutter, Dart
+그 외: Kotlin, JavaScript, React, HTML/CSS, Figma, Git, ROS2, Python
 
 [프로젝트]
-1. Polight (본선 진행중) — PM·프론트엔드. 여행자보험 추천 + AI 챗봇 Flutter 앱. 메인 화면 UX, Google Places API 병원 검색 기능 담당. FIN:NECT Challenge 예선 통과 후 본선 준비중.
-2. 이닝로그 (InningLog) — 프론트엔드. 야구 직관 기록 리포트 앱(Android/iOS, Flutter/Dart). 전국대학 소프트웨어 성과공유포럼에서 국회의원상·최우수상·인기상 동시 수상.
+1. Polight (본선 진행중) — PM·프론트엔드. 여행자보험 추천 + AI 챗봇 Flutter 앱. UX 설계, Google Places API 병원 검색 기능 담당. FIN:NECT Challenge 예선 통과 후 본선 준비중.
+2. 이닝로그 (InningLog) — 프론트엔드. 야구 직관 기록 리포트 앱(Flutter/Dart). 전국대학 소프트웨어 성과공유포럼 3관왕(국회의원상·최우수상·인기상).
 3. 네컷 일기 — 프론트엔드. 일기를 AI가 네 컷 웹툰으로 바꿔주는 앱(Flutter). 제 5회 Uni-DTHON 금상.
-4. 국민대 자율주행 경진대회 — 팀 Bruny의 제어·판단 담당. ROS2 Humble 기반 상태머신, 신호등 판단 로직(TrafficLightJudge), Pure Pursuit + PID 제어 구현. 차선 인식 디버깅도 담당.
-5. UPSTYLE — 프론트엔드. 패션 스타일 기록 안드로이드 앱(Kotlin). UMC 7기 PM DAY 프로젝트.
-6. 타자회관 — 프론트엔드. 디지털 소외 계층을 위한 타자 연습 안드로이드 앱(Java). 숙명여대 IPS대회 장려상.
-7. 이혼숙려홈 — 2026 Mixup 에이전트 해커톤에서 만든 부부 갈등 중재 Flutter 앱(Upstage Solar Pro3, Document Parse API 활용).
-8. AdPeek — EEG + WebGazer 아이트래킹 기반 광고 효과 분석 HCI 캡스톤 프로젝트.
+4. 국민대 자율주행 경진대회 — 팀 Bruny 제어·판단 담당. ROS2 기반 상태머신, 신호등 판단 로직, Pure Pursuit + PID 제어 구현.
+5. UPSTYLE — 패션 스타일 기록 안드로이드 앱(Kotlin). UMC 7기.
+6. 타자회관 — 디지털 소외 계층용 타자 연습 앱(Java). 숙명여대 IPS대회 장려상.
+7. 이혼숙려홈 — 부부 갈등 중재 Flutter 앱. 2026 Mixup 에이전트 해커톤.
+8. AdPeek — EEG + 아이트래킹 광고 효과 분석 HCI 캡스톤.
 
 [수상 경력]
 - 전국대학 소프트웨어 성과공유포럼: 국회의원상·최우수상·인기상 (이닝로그)
@@ -490,8 +520,6 @@ Flutter, Dart, Kotlin, JavaScript, React, HTML/CSS, Figma, Git, ROS2, Python
   const chatLog = document.getElementById('chatLog');
   const chatInput = document.getElementById('chatInput');
   const chatSendBtn = document.getElementById('chatSend');
-
-  // running conversation history sent to the API each turn
   let conversationHistory = [];
 
   function addMsg(text, who){
@@ -514,24 +542,14 @@ Flutter, Dart, Kotlin, JavaScript, React, HTML/CSS, Figma, Git, ROS2, Python
 
   async function askLLM(question){
     conversationHistory.push({ role: 'user', content: question });
-
-    // calls our own backend (see /api/chat) which holds the Anthropic API key server-side
     const response = await fetch('/api/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        system: SYSTEM_PROMPT,
-        messages: conversationHistory
-      })
+      body: JSON.stringify({ system: SYSTEM_PROMPT, messages: conversationHistory })
     });
-
-    if(!response.ok){
-      throw new Error('API request failed: ' + response.status);
-    }
-
+    if(!response.ok) throw new Error('API request failed: ' + response.status);
     const data = await response.json();
     const answer = (data.answer || '죄송해요, 답변을 가져오지 못했어요.').trim();
-
     conversationHistory.push({ role: 'assistant', content: answer });
     return answer;
   }
@@ -542,7 +560,6 @@ Flutter, Dart, Kotlin, JavaScript, React, HTML/CSS, Figma, Git, ROS2, Python
     chatInput.value = '';
     chatSendBtn.disabled = true;
     const typing = addTypingIndicator();
-
     try{
       const answer = await askLLM(q);
       typing.remove();
@@ -550,7 +567,6 @@ Flutter, Dart, Kotlin, JavaScript, React, HTML/CSS, Figma, Git, ROS2, Python
     }catch(err){
       typing.remove();
       addMsg('연결에 문제가 생겼어요 🙏 잠시 후 다시 시도해주시거나, ryujee7566@gmail.com 으로 직접 연락해주세요.', 'bot');
-      console.error(err);
     }finally{
       chatSendBtn.disabled = false;
       chatInput.focus();
@@ -563,11 +579,8 @@ Flutter, Dart, Kotlin, JavaScript, React, HTML/CSS, Figma, Git, ROS2, Python
     if(e.target.classList.contains('suggest')) handleAsk(e.target.dataset.q);
   });
 
-  // mobile toggle
   const sidePanel = document.getElementById('sidePanel');
-  const mobileToggle = document.getElementById('mobileToggle');
-  mobileToggle.addEventListener('click', () => sidePanel.classList.toggle('open'));
+  document.getElementById('mobileToggle').addEventListener('click', () => sidePanel.classList.toggle('open'));
 </script>
-
 </body>
 </html>
